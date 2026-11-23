@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/*
+ * GD Auctions design system
+ * Industrial charcoal + white + light grey, with restrained G&D yellow (#FFCC01) accents.
+ */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-950: #0d0e10;
+  --color-ink-900: #15171a;
+  --color-ink-850: #1b1e22;
+  --color-ink-800: #22262b;
+  --color-ink-700: #30353c;
+  --color-ink-600: #444a53;
+  --color-ink-500: #626973;
+  --color-ink-400: #8a919b;
+  --color-ink-300: #b7bcc3;
+  --color-ink-200: #dadde1;
+  --color-ink-150: #e6e8eb;
+  --color-ink-100: #eef0f2;
+  --color-ink-50: #f6f7f8;
+
+  --color-brand: #ffcc01;
+  --color-brand-600: #e8b900;
+  --color-brand-700: #b38f00;
+  --color-brand-100: #fff3bf;
+  --color-brand-50: #fffae6;
+
+  --color-success: #17804a;
+  --color-success-50: #e8f6ee;
+  --color-danger: #c4352b;
+  --color-danger-50: #fcecea;
+  --color-warning: #a35f00;
+  --color-warning-50: #fff4e2;
+  --color-info: #1d5fd1;
+  --color-info-50: #e9f0fd;
+
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgb(13 14 16 / 0.04), 0 4px 16px -8px rgb(13 14 16 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(13 14 16 / 0.05), 0 18px 40px -18px rgb(13 14 16 / 0.35);
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-flash: flash 1.2s ease-out;
+  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes flash {
+    0% {
+      background-color: var(--color-brand-100);
+    }
+    100% {
+      background-color: transparent;
+    }
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.8);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-50 text-ink-900 antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    font-variation-settings: "wdth" 92;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-ink-950);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+  }
+}
+
+@layer components {
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500;
+  }
+  .card {
+    @apply rounded-[var(--radius-card)] border border-ink-150 bg-white shadow-[var(--shadow-card)];
+  }
+  .field-input {
+    @apply block w-full rounded-lg border border-ink-200 bg-white px-3 py-2.5 text-[15px] text-ink-900 shadow-[inset_0_1px_1px_rgb(13_14_16/0.03)] transition outline-none placeholder:text-ink-400 hover:border-ink-300 focus:border-ink-900 focus:ring-2 focus:ring-brand/60 disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-400;
+  }
+  .field-input[aria-invalid="true"] {
+    @apply border-danger focus:ring-danger/30;
+  }
+  .link {
+    @apply font-medium text-ink-900 underline decoration-brand decoration-2 underline-offset-4 hover:decoration-ink-900;
+  }
+  .hazard {
+    background-image: repeating-linear-gradient(-45deg, var(--color-brand) 0 10px, var(--color-ink-950) 10px 20px);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Native-feeling page transitions (supported browsers only, no layout cost elsewhere). */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (display-mode: standalone) {
+  body {
+    overscroll-behavior-y: none;
+  }
+}

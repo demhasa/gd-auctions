@@ -1,0 +1,1 @@
+ALTER TABLE "machinery" ADD COLUMN "sale_settings" jsonb;

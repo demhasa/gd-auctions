@@ -1,0 +1,27 @@
+# dependencies & builds
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets — never commit
+.env
+.env.*
+!.env.example
+.vercel/
+
+# test output
+test-results/
+playwright-report/
+blob-report/
+
+# generated
+aplikacioni/public/sw.js
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
