@@ -139,7 +139,8 @@ all timestamps are stored as UTC `timestamptz`. Adding a language means adding o
 
 | Item | Value |
 |---|---|
-| Vercel project | `gd-auctions`, root directory `aplikacioni`, framework Next.js, region `fra1` |
+| Vercel project | `gd-auctions`, root directory `aplikacioni`, framework Next.js, Node 24, region `fra1` |
+| Deploys | connected to GitHub: every push to `main` deploys to production, other branches get preview URLs |
 | Production URL | https://gd-auctions.vercel.app |
 | Database | Neon project provisioned through the Vercel integration (env vars `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, …) |
 | Storage | Vercel Blob store (`BLOB_READ_WRITE_TOKEN`) |

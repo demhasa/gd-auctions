@@ -76,6 +76,7 @@ saktësisht. Lista e plotë e gabimeve dhe rregullimeve: [testing.md](./testing.
 | Puna e planifikuar | `/api/cron/close-auctions`: Vercel Cron 1×/ditë + GitHub Actions çdo 10 min |
 | Repository | https://github.com/demhasa/gd-auctions (publik) |
 | CI | `.github/workflows/ci.yml`: typecheck, lint, unit tests në çdo push |
+| Deploy automatik | Vercel është i lidhur me repository-n: çdo push në `main` publikohet në prodhim (root directory `aplikacioni`, Node 24) |
 
 Variablat e mjedisit janë vendosur në Vercel (Production/Preview) dhe nuk janë në Git. GitHub Actions përdor
 sekretet `APP_URL` dhe `CRON_SECRET`.
