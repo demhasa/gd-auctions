@@ -125,9 +125,10 @@ export default async function MachinePage({ params }: Props) {
         </Alert>
       )}
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px]">
-        {/* ── main column ── */}
-        <div className="min-w-0 space-y-6">
+      <div className="grid gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[auto_1fr]">
+        {/* Order on phones: gallery & title → bid / purchase panel → details. On desktop the panel
+            is a sticky right column spanning both rows. */}
+        <div className="min-w-0 space-y-6 lg:col-start-1">
           <Gallery images={d.images.map((i) => ({ id: i.id, url: i.url, caption: i.caption, credit: i.credit }))} title={m.title} />
 
           <div>
@@ -174,55 +175,10 @@ export default async function MachinePage({ params }: Props) {
               <CompareToggle id={m.id} className="h-10 px-3.5 text-sm" />
             </div>
           </div>
-
-          <Card>
-            <CardHeader title={t.machine.specifications} />
-            <div className="px-5 pt-1 pb-4">
-              <SpecTable rows={specRows} />
-            </div>
-          </Card>
-
-          <Card>
-            <CardHeader title={t.machine.description} />
-            <div className="space-y-5 p-5">
-              <p className="text-[15px] leading-relaxed whitespace-pre-line text-ink-700">{m.description || "—"}</p>
-              <div className="rounded-xl bg-ink-50 p-4">
-                <p className="text-[13px] font-semibold text-ink-800">{t.machine.conditionByseller}</p>
-                <div className="mt-1.5 flex items-center gap-2">
-                  <ConditionBadge condition={m.condition} label={t.conditions[m.condition as keyof typeof t.conditions]} />
-                  <span className="text-[13px] text-ink-500">{t.conditionHelp[m.condition as keyof typeof t.conditionHelp]}</span>
-                </div>
-                {m.conditionNotes && <p className="mt-2 text-[14px] whitespace-pre-line text-ink-700">{m.conditionNotes}</p>}
-              </div>
-            </div>
-          </Card>
-
-          <Card>
-            <CardHeader title={t.inspection.title} />
-            <div className="p-5">
-              {d.inspection ? (
-                <InspectionReport inspection={d.inspection} t={t} locale={locale} compact fullHref={`/machines/${m.id}/inspection`} />
-              ) : (
-                <p className="text-sm text-ink-500">{t.inspection.noReport}</p>
-              )}
-            </div>
-          </Card>
-
-          <Card>
-            <CardHeader title={t.machine.documents} />
-            <div className="px-5 pb-3">
-              <DocumentList documents={d.documents} t={t} />
-            </div>
-          </Card>
-
-          <p className="flex gap-2 text-[13px] leading-relaxed text-ink-500">
-            <ShieldCheck className="mt-0.5 size-4 shrink-0" />
-            {t.trust.sellerResponsibility}
-          </p>
         </div>
 
         {/* ── side column ── */}
-        <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+        <aside id="deal" className="scroll-mt-24 space-y-5 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
           {auctionState && <BidPanel initial={auctionState} viewer={viewer} loginHref={`/login?next=/machines/${m.id}`} />}
 
           {m.saleType === "FIXED_PRICE" && (
@@ -334,6 +290,54 @@ export default async function MachinePage({ params }: Props) {
           )}
           <p className="text-center text-[12px] text-ink-400">{t.machine.listingId}: <span className="num">{m.id.slice(0, 8).toUpperCase()}</span></p>
         </aside>
+
+        {/* ── details ── */}
+        <div className="min-w-0 space-y-6 lg:col-start-1">
+          <Card>
+            <CardHeader title={t.machine.specifications} />
+            <div className="px-5 pt-1 pb-4">
+              <SpecTable rows={specRows} />
+            </div>
+          </Card>
+
+          <Card>
+            <CardHeader title={t.machine.description} />
+            <div className="space-y-5 p-5">
+              <p className="text-[15px] leading-relaxed whitespace-pre-line text-ink-700">{m.description || "—"}</p>
+              <div className="rounded-xl bg-ink-50 p-4">
+                <p className="text-[13px] font-semibold text-ink-800">{t.machine.conditionByseller}</p>
+                <div className="mt-1.5 flex items-center gap-2">
+                  <ConditionBadge condition={m.condition} label={t.conditions[m.condition as keyof typeof t.conditions]} />
+                  <span className="text-[13px] text-ink-500">{t.conditionHelp[m.condition as keyof typeof t.conditionHelp]}</span>
+                </div>
+                {m.conditionNotes && <p className="mt-2 text-[14px] whitespace-pre-line text-ink-700">{m.conditionNotes}</p>}
+              </div>
+            </div>
+          </Card>
+
+          <Card>
+            <CardHeader title={t.inspection.title} />
+            <div className="p-5">
+              {d.inspection ? (
+                <InspectionReport inspection={d.inspection} t={t} locale={locale} compact fullHref={`/machines/${m.id}/inspection`} />
+              ) : (
+                <p className="text-sm text-ink-500">{t.inspection.noReport}</p>
+              )}
+            </div>
+          </Card>
+
+          <Card>
+            <CardHeader title={t.machine.documents} />
+            <div className="px-5 pb-3">
+              <DocumentList documents={d.documents} t={t} />
+            </div>
+          </Card>
+
+          <p className="flex gap-2 text-[13px] leading-relaxed text-ink-500">
+            <ShieldCheck className="mt-0.5 size-4 shrink-0" />
+            {t.trust.sellerResponsibility}
+          </p>
+        </div>
       </div>
 
       {similar.length > 0 && (

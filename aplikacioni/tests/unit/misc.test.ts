@@ -100,4 +100,11 @@ describe("i18n", () => {
     o && typeof o === "object" ? Object.entries(o).flatMap(([k, v]) => (Array.isArray(v) ? [`${prefix}${k}[${v.length}]`] : keys(v, `${prefix}${k}.`))) : [prefix];
   it("German has exactly the same keys as English", () => expect(keys(de).sort()).toEqual(keys(en).sort()));
   it("interpolates placeholders", () => expect(fmt(en.auction.bidPlaced, { amount: "€50,000" })).toBe("Your bid of €50,000 was confirmed by the server."));
+  it("chooses singular or plural forms", () => {
+    expect(fmt(en.market.bids, { count: 1 })).toBe("1 bid");
+    expect(fmt(en.market.bids, { count: 2 })).toBe("2 bids");
+    expect(fmt(en.market.bids, { count: 0 })).toBe("0 bids");
+    expect(fmt(de.market.bids, { count: 1 })).toBe("1 Gebot");
+    expect(fmt(de.market.bids, { count: 5 })).toBe("5 Gebote");
+  });
 });
