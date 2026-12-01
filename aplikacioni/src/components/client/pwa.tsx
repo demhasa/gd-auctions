@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RefreshCw, WifiOff } from "lucide-react";
 import { useI18n } from "@/lib/i18n/client";
 import { useOnline } from "./online";
@@ -13,12 +13,18 @@ export function PwaManager() {
   const { t } = useI18n();
   const online = useOnline();
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
+  // Set only when the user clicks "Reload" in the update prompt.
+  const updateRequested = useRef(false);
 
   useEffect(() => {
     if (!("serviceWorker" in navigator) || process.env.NODE_ENV !== "production") return;
     let reloading = false;
     const onController = () => {
-      if (reloading) return;
+      // controllerchange also fires on the very first install (clients.claim()) and when another tab
+      // activates an update. Reloading then would refresh the page under a first-time visitor (losing
+      // form input or interrupting a bid). Only reload when this tab asked for the update; the worker
+      // never caches pages or API responses, so carrying on under a new worker is safe.
+      if (reloading || !updateRequested.current) return;
       reloading = true;
       window.location.reload();
     };
@@ -56,7 +62,10 @@ export function PwaManager() {
           <span className="flex-1">{t.common.updateAvailable}</span>
           <button
             type="button"
-            onClick={() => waiting.postMessage({ type: "SKIP_WAITING" })}
+            onClick={() => {
+              updateRequested.current = true;
+              waiting.postMessage({ type: "SKIP_WAITING" });
+            }}
             className="rounded-md bg-brand px-3 py-1.5 text-[13px] font-semibold text-ink-950"
           >
             {t.common.reload}

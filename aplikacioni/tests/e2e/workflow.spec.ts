@@ -45,7 +45,8 @@ test("complete auction workflow", async ({ browser }) => {
   // 3. Photo upload (client resizes, XHR with progress).
   await s.goto(`/seller/listings/${listingId}/edit?step=photos`);
   await s.setInputFiles('input[type="file"]', path.resolve("public/images/machines/liebherr-r936-3.jpg"));
-  await expect(s.getByText("Main image")).toBeVisible({ timeout: 60_000 });
+  // exact: the photo tips also contain "…becomes the main image", which matched before the upload finished.
+  await expect(s.getByText("Main image", { exact: true })).toBeVisible({ timeout: 60_000 });
 
   // 4. Seller self-assessment inspection.
   await s.goto(`/seller/listings/${listingId}/edit?step=inspection`);

@@ -21,6 +21,15 @@ test.describe("PWA & mobile", () => {
     await expect(header.getByRole("link", { name: "Notifications" })).toBeInViewport();
   });
 
+  test("first service-worker install does not reload the page", async ({ page }) => {
+    await page.goto("/marketplace");
+    await page.evaluate(() => ((window as unknown as { __noReload: boolean }).__noReload = true));
+    // Wait until the new worker controls the page (this fires controllerchange).
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30_000 });
+    await page.waitForTimeout(1000);
+    expect(await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload)).toBe(true);
+  });
+
   test("bottom navigation is shown on phones", async ({ page }) => {
     await demoLogin(page, "buyer");
     await page.goto("/marketplace");
@@ -38,7 +47,9 @@ test.describe("PWA & mobile", () => {
     await page.goto("/marketplace");
     await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration()), null, { timeout: 30_000 });
     await page.evaluate(() => navigator.serviceWorker.ready);
-    const link = await page.locator('article a[href^="/machines/"]').first().getAttribute("href");
+    // A live auction (the newest listing may be an upcoming auction or a fixed-price machine without a bid form).
+    await page.goto("/marketplace?saleType=AUCTION&sort=ending");
+    const link = await page.locator('article:has-text("Live") a[href^="/machines/"]').first().getAttribute("href");
     await page.goto(link!);
     await context.setOffline(true);
     await expect(page.getByText(/You are offline/).first()).toBeVisible();
