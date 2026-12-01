@@ -45,7 +45,7 @@ export function PwaManager() {
   return (
     <>
       {!online && (
-        <div role="status" className="fixed inset-x-0 top-0 z-[60] flex items-center justify-center gap-2 bg-ink-950 px-4 py-2 text-center text-[13px] font-medium text-white">
+        <div role="status" className="fixed inset-x-0 top-0 z-[60] flex items-center justify-center gap-2 bg-ink-950 px-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 text-center text-[13px] font-medium text-white">
           <WifiOff className="size-4 shrink-0 text-brand" aria-hidden />
           {t.common.offlineBanner}
         </div>

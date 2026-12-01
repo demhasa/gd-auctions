@@ -17,7 +17,10 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: t.meta.title, template: "%s · GD Auctions" },
     description: t.meta.description,
     applicationName: "GD Auctions",
-    appleWebApp: { capable: true, title: "GD Auctions", statusBarStyle: "black-translucent" },
+    // "default" gives the installed iOS app a solid status bar and starts the page BELOW it.
+    // ("black-translucent" drew the page under the status bar / notch and hid the header's logo and
+    // notification bell; its white status-bar text was also invisible on the white header.)
+    appleWebApp: { capable: true, title: "GD Auctions", statusBarStyle: "default" },
     formatDetection: { telephone: false },
     openGraph: { title: t.meta.title, description: t.meta.description, images: ["/images/og.jpg"], type: "website" },
     icons: {

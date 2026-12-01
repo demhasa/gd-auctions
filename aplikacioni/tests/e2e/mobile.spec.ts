@@ -9,6 +9,18 @@ test.describe("PWA & mobile", () => {
     for (const icon of m.icons) expect((await request.get(icon.src)).status()).toBe(200);
   });
 
+  test("installed iOS app keeps the header clear of the status bar and notch", async ({ page }) => {
+    await demoLogin(page, "buyer");
+    await page.goto("/marketplace");
+    // "black-translucent" drew the page underneath the status bar and hid the logo and bell.
+    await expect(page.locator('meta[name="apple-mobile-web-app-status-bar-style"]')).toHaveAttribute("content", "default");
+    const header = page.locator("header").first();
+    await expect(header).toHaveClass(/\bsafe-top\b/);
+    expect(await header.evaluate((el) => getComputedStyle(el).paddingTop)).toMatch(/^\d+(\.\d+)?px$/);
+    await expect(header.getByRole("link", { name: /GD Auctions/ })).toBeInViewport();
+    await expect(header.getByRole("link", { name: "Notifications" })).toBeInViewport();
+  });
+
   test("bottom navigation is shown on phones", async ({ page }) => {
     await demoLogin(page, "buyer");
     await page.goto("/marketplace");

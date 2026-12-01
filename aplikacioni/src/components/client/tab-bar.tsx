@@ -28,7 +28,7 @@ export function MobileTabBar({ tabs }: { tabs: Tab[] }) {
   return (
     <nav
       aria-label="Main"
-      className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-ink-150 bg-white/95 backdrop-blur-md md:hidden"
+      className="safe-bottom safe-x fixed inset-x-0 bottom-0 z-40 border-t border-ink-150 bg-white/95 backdrop-blur-md md:hidden"
     >
       <ul className="mx-auto grid max-w-lg" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
         {tabs.map((tab) => {

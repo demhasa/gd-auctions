@@ -77,7 +77,7 @@ export async function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-ink-150/80 bg-white/90 backdrop-blur-md">
+      <header className="safe-top safe-x sticky top-0 z-40 border-b border-ink-150/80 bg-white/90 backdrop-blur-md">
         <Container className="flex h-16 items-center gap-6">
           <Logo />
           <nav aria-label="Primary" className="hidden flex-1 items-center gap-1 md:flex">
