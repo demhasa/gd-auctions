@@ -29,6 +29,13 @@
       "when": 1795470541999,
       "tag": "0003_allow_pseudonymisation",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796150496582,
+      "tag": "0004_bid_clock_timestamp",
+      "breakpoints": true
     }
   ]
 }

@@ -54,8 +54,10 @@ class BidRejected extends Error {
 }
 
 async function dbNow(tx: Tx): Promise<number> {
-  // Server-side clock from Postgres (transaction start time) — never the client's clock.
-  const r = await tx.execute<{ now: string }>(sql`select now() as now`);
+  // Server-side clock from Postgres — never the client's clock. clock_timestamp() (not now(), which
+  // is the transaction START time) so a bid that waited on the auction row lock is checked against
+  // the time it is actually processed, e.g. it cannot slip in after the auction has closed.
+  const r = await tx.execute<{ now: string }>(sql`select clock_timestamp() as now`);
   return new Date(r.rows[0].now).getTime();
 }
 
