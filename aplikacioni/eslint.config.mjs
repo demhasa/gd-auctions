@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated files: Playwright artefacts and the built service worker.
+    "test-results/**",
+    "playwright-report/**",
+    "public/sw.js",
   ]),
 ]);
 

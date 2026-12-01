@@ -37,9 +37,9 @@ test.describe("security & access control", () => {
     expect(up.status()).toBe(403);
   });
 
-  test("bidding API: authentication, CSRF origin check and server-side validation", async ({ page, request }) => {
+  test("bidding API: authentication, CSRF origin check and server-side validation", async ({ page, request, baseURL }) => {
     const [a] = await sql`select id from auctions where status = 'ACTIVE' and starts_at < now() order by ends_at desc limit 1`;
-    const anon = await request.post(`/api/auctions/${a.id}/bids`, { data: { amount: "999999", idempotencyKey: "abcdefgh1234" }, headers: { origin: "http://localhost:3100" } });
+    const anon = await request.post(`/api/auctions/${a.id}/bids`, { data: { amount: "999999", idempotencyKey: "abcdefgh1234" }, headers: { origin: new URL(baseURL!).origin } });
     expect(anon.status()).toBe(401);
     await demoLogin(page, "buyer");
     const noOrigin = await page.request.post(`/api/auctions/${a.id}/bids`, { data: { amount: "999999", idempotencyKey: "abcdefgh1234" }, headers: { origin: "https://evil.example" } });

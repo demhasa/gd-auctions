@@ -293,7 +293,7 @@ export const companyVerificationDocuments = pgTable(
     docType: text("doc_type").notNull(),
     createdAt: createdAt(),
   },
-  (t) => [
+  () => [
     check(
       "cvd_doc_type_check",
       inList("doc_type", ["TRADE_REGISTER", "BUSINESS_REGISTRATION", "VAT_CERTIFICATE", "OTHER"]),
@@ -787,7 +787,7 @@ export const emailOutbox = pgTable(
     createdAt: createdAt(),
     sentAt: ts("sent_at"),
   },
-  (t) => [check("email_outbox_status_check", inList("status", EMAIL_STATUSES))],
+  () => [check("email_outbox_status_check", inList("status", EMAIL_STATUSES))],
 );
 
 /* ───────────────────────────── communication ───────────────────────────── */

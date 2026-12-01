@@ -3,6 +3,7 @@ import { test, expect } from "@playwright/test";
 import { config } from "dotenv";
 import { neon } from "@neondatabase/serverless";
 import { newSession } from "./helpers";
+import { E2E_TITLE_PREFIX, purgeE2EListings } from "./cleanup";
 
 config({ path: ".env.local", quiet: true });
 
@@ -12,8 +13,13 @@ config({ path: ".env.local", quiet: true });
  * compares it → bids → a second buyer competes → notifications → auction closes → seller accepts →
  * contact details shared for the purchase agreement.
  */
+// Runs even when the test fails, so the shared demo accounts never keep test listings or notifications.
+test.afterAll(async () => {
+  await purgeE2EListings();
+});
+
 test("complete auction workflow", async ({ browser }) => {
-  const title = `E2E Liebherr R 926 Test ${Date.now()}`;
+  const title = `${E2E_TITLE_PREFIX}Liebherr R 926 Test ${Date.now()}`;
   const seller = await newSession(browser, "seller");
   const s = seller.page;
 
@@ -68,7 +74,7 @@ test("complete auction workflow", async ({ browser }) => {
   await b.goto(`/marketplace?q=${encodeURIComponent("R 926 Test")}`);
   await expect(b.getByRole("heading", { name: title })).toBeVisible();
   await b.locator("article", { hasText: title }).getByRole("button", { name: "Compare" }).click();
-  await expect(b.getByText(/machines selected/)).toBeVisible();
+  await expect(b.getByText(/machines? selected/)).toBeVisible();
   await b.goto(`/machines/${listingId}`);
   await expect(b.getByText("Seller-provided information")).toBeVisible();
 
@@ -118,16 +124,5 @@ test("complete auction workflow", async ({ browser }) => {
   await b2.getByRole("link", { name: new RegExp(title.slice(0, 20)) }).first().click();
   await expect(b2.getByText("Direct contact:")).toBeVisible();
 
-  // Clean up the test listing so the shared demo data stays tidy.
-  await sql`alter table bids disable trigger bids_immutable`;
-  try {
-    await sql`delete from bids where auction_id in (select id from auctions where machinery_id = ${listingId})`;
-    await sql`delete from transactions where machinery_id = ${listingId}`;
-    await sql`delete from reservations where machinery_id = ${listingId}`;
-    await sql`delete from auctions where machinery_id = ${listingId}`;
-    await sql`delete from machinery where id = ${listingId}`;
-  } finally {
-    await sql`alter table bids enable trigger bids_immutable`;
-  }
   await Promise.all([seller.context.close(), buyer.context.close(), buyer2.context.close()]);
 });

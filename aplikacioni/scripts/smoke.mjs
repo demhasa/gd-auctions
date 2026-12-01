@@ -21,7 +21,7 @@ for (const [role, paths] of Object.entries(routes)) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   if (role !== "anon") {
-    await page.goto(`${base}/demo`);
+    await page.goto(`${base}/demo`, { waitUntil: "networkidle" });
     await page.locator(`form:has(input[name="role"][value="${role}"]) button[type="submit"]`).click();
     await page.waitForURL((u) => !u.pathname.startsWith("/demo"));
   }
