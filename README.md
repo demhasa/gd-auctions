@@ -95,7 +95,26 @@ dhe dokumentet akademike janë në shqip.
 - **Verifikimi i kompanive:** vetëm kompanitë e miratuara nga administratori ofertojnë; kontroll VIES si ndihmë.
 - **Raporte inspektimi** që dallojnë informacionin e shitësit nga inspektimi i pavarur.
 - **PWA:** instalim në Android/iOS, navigim poshtë në telefon, faqe offline, pa oferta offline.
-- **Testet:** 48 unit, 11 integrimi (PostgreSQL real), 13 end-to-end (desktop + telefon).
+- **Testet:** 48 unit, 11 integrimi (PostgreSQL real), 15 end-to-end (desktop + telefon), të gjitha të kaluara
+  edhe kundër faqes live.
+
+## Pamje nga aplikacioni
+
+| Faqja kryesore | Tregu |
+|---|---|
+| ![Faqja kryesore](assets/screenshots/01-landing.jpg) | ![Tregu](assets/screenshots/02-marketplace.jpg) |
+| **Ankandi (Liebherr R 936)** | **Demo login** |
+| ![Ankandi](assets/screenshots/04-machine-auction.jpg) | ![Demo login](assets/screenshots/03-demo-login.jpg) |
+| **Paneli i blerësit (G&D)** | **Paneli i shitësit (Muster)** |
+| ![Paneli i blerësit](assets/screenshots/05-buyer-dashboard.jpg) | ![Paneli i shitësit](assets/screenshots/06-seller-dashboard.jpg) |
+
+<p align="center">
+  <img src="assets/screenshots/07-mobile-machine.jpg" alt="Makineria në telefon" width="260">
+  &nbsp;&nbsp;
+  <img src="assets/screenshots/08-mobile-marketplace.jpg" alt="Tregu në telefon" width="260">
+</p>
+
+Pamjet janë marrë nga faqja live më 1.12.2026.
 
 ## Teknologjitë
 
@@ -143,6 +162,7 @@ Kur nuk ka internet shfaqet faqja offline; çmimet nuk shfaqen nga cache dhe ofe
 /
 ├── README.md, PRD.md, project-plan.md, architecture.md, database.md, API.md, testing.md, SECURITY.md
 ├── java-01.md … java-10.md          raportet javore
+├── assets/screenshots/              pamje nga aplikacioni live
 ├── .github/workflows/               CI dhe mbyllja e ankandeve çdo 10 minuta
 └── aplikacioni/                     aplikacioni Next.js
     ├── src/app/                     faqet dhe API

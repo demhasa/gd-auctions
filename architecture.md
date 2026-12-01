@@ -127,7 +127,10 @@ all timestamps are stored as UTC `timestamptz`. Adding a language means adding o
     offline navigations show `public/offline.html`.
   - POST requests are not intercepted, so a bid can never be queued offline.
   - Only static, public assets are cached (cache-first, bounded to 150 entries).
-  - Updates are not activated silently: the page shows an "update available" prompt (`SKIP_WAITING`).
+  - Updates are not activated silently: the page shows an "update available" prompt (`SKIP_WAITING`) and
+    reloads only after the user clicks it (never on the first install).
+- iOS: `apple-mobile-web-app-status-bar-style: default`, so the installed app starts below the status bar;
+  header, offline banner and tab bar also pad with `env(safe-area-inset-*)` (notch, Dynamic Island, landscape).
 - `components/client/online.tsx` shows an offline banner and disables the bid form while offline.
 - Phones get a bottom tab bar (`components/client/tab-bar.tsx`) and the machine page puts the bid/purchase
   panel directly under the gallery.

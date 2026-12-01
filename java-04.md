@@ -65,7 +65,8 @@ I fotografova ekranet kryesore në 1440 px (desktop) dhe 390 px (telefon) dhe gj
   | 390 px | 593 | 833 | 1759 |
   | 1440 px | 866 | 133 (kolona djathtas, x=928) | 1076 |
 
-- Testet e2e për telefonin (Pixel 7): navigimi poshtë shfaqet; 13/13 teste e2e kaluan.
+- Testet e2e për telefonin (Pixel 7): navigimi poshtë shfaqet; të gjitha testet e2e kaluan
+  (15/15 pas shtimit të testeve për iPhone dhe service worker – shih [java-10.md](./java-10.md)).
 
 ## Ku gjendet puna
 

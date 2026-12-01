@@ -48,13 +48,13 @@ on every push to `main`. Integration and e2e tests need database credentials and
 10. keeps bid history immutable at the database level (UPDATE/DELETE rejected)
 11. **prevents two buyers from reserving the same fixed-price machine simultaneously**
 
-### End-to-end — `tests/e2e/` (13 tests, Playwright)
+### End-to-end — `tests/e2e/` (15 tests, Playwright)
 
 | Spec | Tests |
 |---|---|
 | `workflow.spec.ts` (desktop) | **Complete workflow:** seller creates listing → specs → photo upload → inspection → auction settings → publish; buyer finds it, compares, opens inspection, bids; second buyer outbids; outbid notification; seller sees bids; auction ends; cron closes it; seller accepts; contact details shared |
 | `security.spec.ts` (desktop) | anonymous redirect; role isolation by URL; cross-company listing access; bid API auth + CSRF origin + validation; sellers cannot bid; private documents not downloadable by other companies; cron secret required; no-store on live API; security headers |
-| `mobile.spec.ts` (Pixel 7) | manifest and icons; bottom navigation; service worker registers, offline fallback shown, bidding disabled offline |
+| `mobile.spec.ts` (Pixel 7) | manifest and icons; installed iOS app keeps the header clear of the status bar (`status-bar-style: default`, safe-area padding); first service-worker install does not reload the page; bottom navigation; service worker registers, offline fallback shown, bidding disabled offline |
 
 The workflow test's `afterAll` hook (`tests/e2e/cleanup.ts`) removes every listing whose title starts with
 `E2E ` and its notifications, inside one transaction, **even if the test fails**, so the demo accounts stay clean.
@@ -68,7 +68,9 @@ The workflow test's `afterAll` hook (`tests/e2e/cleanup.ts`) removes every listi
 | Unit tests | ✅ 48 / 48 |
 | Integration tests | ✅ 11 / 11 — three consecutive runs after the fix below |
 | `npm run build` | ✅ all routes compiled |
-| E2E (desktop + mobile) | ✅ 13 / 13 (see notes) |
+| E2E (desktop + mobile), local | ✅ 15 / 15 |
+| E2E (desktop + mobile), **against production** `BASE_URL=https://gd-auctions.vercel.app` | ✅ 15 / 15 |
+| Smoke test against production | ✅ 58 route checks, no browser errors |
 | Smoke test (anonymous, buyer, seller, all routes) | ✅ all routes 200, no browser errors, correct role redirects |
 
 ### Bugs found and fixed during this test round
@@ -91,13 +93,31 @@ The workflow test's `afterAll` hook (`tests/e2e/cleanup.ts`) removes every listi
    inspection and documents. The grid now places it directly under the gallery and title on phones (measured:
    title y=593, panel y=833, specs y=1759 at 390 px) while desktop keeps the sticky right column.
 5. Lint warnings (2 unused parameters) fixed; Playwright output folders added to ESLint ignores.
+6. **iPhone PWA: logo and notification bell hidden under the status bar** (reported by the project owner).
+   `statusBarStyle: "black-translucent"` with `viewport-fit=cover` makes iOS draw the page underneath the
+   status bar / Dynamic Island, and the header had no safe-area padding. Fix: `statusBarStyle: "default"` (page
+   starts below the status bar) plus `env(safe-area-inset-*)` padding on the header, offline banner and tab bar.
+   Regression test checks the meta value and the header's safe-area class. *Not verified on a physical iPhone
+   by me* — Chromium/WebKit emulation has no notch; please confirm on your device (remove and re-add the
+   home-screen app so iOS picks up the new meta tag).
+7. **Every first visit reloaded the page about one second after opening.** Found when the e2e suite ran
+   against production (`page.goto` aborted). The service-worker client reloaded on every `controllerchange`,
+   which also fires on the first install (`clients.claim()`), so a first-time visitor could lose form input
+   or be interrupted while bidding. Now it reloads only after the user clicks "Reload" in the update prompt.
+   The new test "first service-worker install does not reload the page" **failed against the old production
+   build** and passes after the fix.
+8. **Weak e2e assertion hid a race:** `getByText("Main image")` also matched the photo tip "…it becomes the
+   main image" after 19 ms, so the test navigated away and aborted the upload on production (status −1 in the
+   trace). A direct reproduction on production showed the upload itself works (HTTP 200 after ~1.7 s, row
+   created, badge shown). The assertion now matches the badge exactly. The offline test now opens a live
+   auction explicitly instead of the first card (after reseeding, the first card was an upcoming auction).
 
 ### Notes
 
 - One e2e run failed at the second demo login because the demo-login rate limit (30 per 10 min per IP) had
   been exhausted by the smoke and screenshot scripts run just before. After the window expired the workflow
   test passed. This confirms the limiter works; it is not a product bug.
-- Production checks after deployment are listed in [java-10.md](./java-10.md).
+- Production deployment and verification details: [java-10.md](./java-10.md).
 
 ## 4. Manual checks
 

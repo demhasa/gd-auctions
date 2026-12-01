@@ -21,7 +21,7 @@ Projekti është ndarë në dhjetë tema javore, sipas strukturës së lëndës.
 | 07 | Menaxhimi i makinerive | krijim/ndryshim inseratesh, foto, dokumente, inspektim, kërkim, krahasim | ✅ |
 | 08 | Sistemi i ankandit | motori i ofertave, anti-sniping, mbyllja, çmimi fiks, rezervimet | ✅ |
 | 09 | Dashboard, njoftimet, funksione shtesë | panelet e shitësit/blerësit/adminit, njoftime, mesazhe, kundër mashtrimit | ✅ |
-| 10 | PWA, testimi dhe publikimi | service worker, 48 + 11 + 13 teste, GitHub, Vercel | ✅ |
+| 10 | PWA, testimi dhe publikimi | service worker, 48 + 11 + 15 teste, GitHub, Vercel | ✅ |
 
 ## Rreziqet dhe si u trajtuan
 
